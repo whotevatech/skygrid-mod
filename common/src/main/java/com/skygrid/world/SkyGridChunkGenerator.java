@@ -97,6 +97,11 @@ public class SkyGridChunkGenerator extends ChunkGenerator {
         ).apply(instance, SkyGridChunkGenerator::new)
     );
 
+    /** Which pool/noise set this generator uses: "overworld", "nether" or "end". */
+    public String dimension() {
+        return dimension;
+    }
+
     /**
      * The highest grid layer that still leaves {@code headroom} blocks beneath
      * the build limit. Used by SkyGridPlatform to sit the spawn pad on the top

@@ -3,6 +3,7 @@ package com.skygrid.neoforge;
 import com.mojang.serialization.MapCodec;
 import com.skygrid.SkyGridCommands;
 import com.skygrid.SkyGridMod;
+import com.skygrid.world.SkyGridClimate;
 import com.skygrid.SkyGridPlatform;
 import com.skygrid.world.SkyGridChunkGenerator;
 import net.minecraft.core.registries.Registries;
@@ -41,9 +42,12 @@ public class SkyGridNeoForge {
             SkyGridCommands.register(event.getDispatcher()));
 
         NeoForge.EVENT_BUS.addListener((LevelEvent.Load event) -> {   // VERIFY
-            if (event.getLevel() instanceof ServerLevel serverLevel
-                    && serverLevel.dimension() == Level.OVERWORLD) {
-                SkyGridPlatform.placeIfNeeded(serverLevel);
+            if (event.getLevel() instanceof ServerLevel serverLevel) {
+                // Must run before placeIfNeeded, which generates the spawn chunks.
+                SkyGridClimate.install(serverLevel);
+                if (serverLevel.dimension() == Level.OVERWORLD) {
+                    SkyGridPlatform.placeIfNeeded(serverLevel);
+                }
             }
         });
 

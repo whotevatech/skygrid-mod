@@ -2,6 +2,7 @@ package com.skygrid.fabric;
 
 import com.skygrid.SkyGridCommands;
 import com.skygrid.SkyGridMod;
+import com.skygrid.world.SkyGridClimate;
 import com.skygrid.SkyGridPlatform;
 import com.skygrid.world.SkyGridChunkGenerator;
 import net.fabricmc.api.ModInitializer;
@@ -27,6 +28,8 @@ public class SkyGridFabric implements ModInitializer {
         SkyGridMod.LOGGER.info("SkyGrid chunk generator registered (Fabric).");
 
         ServerWorldEvents.LOAD.register((server, level) -> {
+            // Must run before placeIfNeeded, which generates the spawn chunks.
+            SkyGridClimate.install(level);
             if (level.dimension() == Level.OVERWORLD) {
                 SkyGridPlatform.placeIfNeeded(level);
             }
